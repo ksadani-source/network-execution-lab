@@ -1,0 +1,39 @@
+tracepoint:syscalls:sys_enter_connect
+/comm == "curl"/
+{
+    printf("%llu PID=%d SYSCALL connect FD=%d\n",
+           nsecs, pid, args.fd);
+}
+
+kprobe:__cgroup_bpf_run_filter_sock_addr,
+kprobe:tcp_v4_connect
+/comm == "curl"/
+{
+    printf("%llu PID=%d %s SOCK=0x%llx\n",
+           nsecs, pid, probe, arg0);
+}
+
+kprobe:tcp_sendmsg,
+kprobe:tcp_recvmsg
+{
+    $sk = (struct sock *)arg0;
+    $src = $sk->__sk_common.skc_num;
+    $dst = bswap((uint16)$sk->__sk_common.skc_dport);
+
+    if ($src == 39215 || $dst == 39215) {
+        printf("%llu PID=%d COMM=%s %s SOCK=0x%llx PORTS=%d->%d\n",
+               nsecs, pid, comm, probe, arg0, $src, $dst);
+    }
+}
+
+kprobe:tcp_v4_do_rcv
+{
+    $sk = (struct sock *)arg0;
+    $src = $sk->__sk_common.skc_num;
+    $dst = bswap((uint16)$sk->__sk_common.skc_dport);
+
+    if ($src == 39215 || $dst == 39215) {
+        printf("%llu PID=%d COMM=%s %s SOCK=0x%llx SKB=0x%llx PORTS=%d->%d\n",
+               nsecs, pid, comm, probe, arg0, arg1, $src, $dst);
+    }
+}

@@ -1,0 +1,76 @@
+kprobe:tcp_sendmsg,
+kprobe:tcp_recvmsg
+{
+    $sk = (struct sock *)arg0;
+    $src = $sk->__sk_common.skc_num;
+    $dst = bswap((uint16)$sk->__sk_common.skc_dport);
+
+    if ($src == 39106 || $dst == 39106) {
+        @active[tid] = arg0;
+        printf("%llu %s %s SOCK=0x%llx\n",
+               nsecs, comm, probe, arg0);
+    }
+}
+
+kprobe:__alloc_skb,
+kprobe:tcp_stream_alloc_skb
+/@active[tid]/
+{
+    printf("%llu %s ALLOC %s\n",
+           nsecs, comm, probe);
+}
+
+kretprobe:__alloc_skb,
+kretprobe:tcp_stream_alloc_skb
+/@active[tid]/
+{
+    printf("%llu %s %s NEW_SKB=0x%llx\n",
+           nsecs, comm, probe, retval);
+}
+
+kprobe:skb_clone
+/@active[tid]/
+{
+    $skb = (struct sk_buff *)arg0;
+    @clone_src[tid] = arg0;
+    printf("%llu %s CLONE_SRC=0x%llx HEAD=0x%llx\n",
+           nsecs, comm, arg0, (uint64)$skb->head);
+}
+
+kretprobe:skb_clone
+/@clone_src[tid]/
+{
+    if (retval != 0) {
+        $skb = (struct sk_buff *)retval;
+        printf("%llu %s CLONE_DST=0x%llx HEAD=0x%llx\n",
+               nsecs, comm, retval, (uint64)$skb->head);
+    }
+    delete(@clone_src[tid]);
+}
+
+kprobe:skb_copy,
+kprobe:pskb_expand_head,
+kprobe:skb_segment,
+kprobe:skb_try_coalesce
+/@active[tid]/
+{
+    printf("%llu %s %s SKB=0x%llx\n",
+           nsecs, comm, probe, arg0);
+}
+
+kprobe:skb_copy_datagram_iter,
+kprobe:skb_copy_datagram_from_iter
+/@active[tid]/
+{
+    printf("%llu %s %s SKB=0x%llx BYTES=%d\n",
+           nsecs, comm, probe, arg0, (int32)arg3);
+}
+
+kretprobe:tcp_sendmsg,
+kretprobe:tcp_recvmsg
+/@active[tid]/
+{
+    printf("%llu %s %s RETURN=%d\n",
+           nsecs, comm, probe, (int32)retval);
+    delete(@active[tid]);
+}

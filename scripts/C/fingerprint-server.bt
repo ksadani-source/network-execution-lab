@@ -1,0 +1,12 @@
+kprobe:tcp_v4_connect,
+kprobe:tcp_sendmsg,
+kprobe:tcp_write_xmit,
+kprobe:ip_queue_xmit,
+kprobe:__dev_queue_xmit,
+kprobe:loopback_xmit,
+kprobe:veth_xmit
+/comm == "nginx"/
+{
+    printf("%llu %-30s PID=%d\n", nsecs, probe, pid);
+    @calls[probe] = count();
+}
