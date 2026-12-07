@@ -37,12 +37,3 @@ and network capture.
 
 The objective is to distinguish protocol semantics,
 kernel execution and physical transmission.
-
-## Experimental Methodology
-
-The investigation combines application-level validation,
-kernel execution tracing, packet representation analysis
-and network capture.
-
-The objective is to distinguish protocol semantics,
-kernel execution and physical transmission.
