@@ -1,0 +1,24 @@
+# Credentials and private keys
+.ssh/
+.kube/
+*.pem
+*.key
+*.p12
+id_ed25519*
+id_rsa*
+.env
+.env.*
+kubeconfig*
+*.kubeconfig
+
+# External tools and archives
+/tools/
+*.tgz
+*.zip
+
+# Temporary files
+*.tmp
+*.swp
+*~
+__pycache__/
+.DS_Store
