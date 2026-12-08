@@ -1,108 +1,149 @@
 # Network Execution Lab
 
-## Understanding Programmable Networking
+### From Protocol Semantics to Programmable Execution
 
-An experimental investigation into network execution
-across Linux, Kubernetes, Cilium and eBPF.
+**An experimental investigation of Linux networking,
+Kubernetes, Cilium and eBPF.**
 
-### Research Objectives
+By Kamel Sadani
 
-- Network Execution Fingerprint
-- Packet Representation Lifecycle
-- Correlation Ladder
+## Research Question
 
-### Experimental Scenarios
+Does a packet really travel inside a Kubernetes node?
 
-- A — Intra-Pod
-- B — Inter-Pod, Intra-Node
-- C — Inter-Node
-
-### Analytical Framework
-
-WHERE — WHEN — WHAT — BEHAVIOUR
-
-### Author
-
-Kamel Sadani
-
-### Project Status
-
-Work in progress.
-
-## Experimental Methodology
-
-The investigation combines application-level validation,
-kernel execution tracing, packet representation analysis
-and network capture.
-
-The objective is to distinguish protocol semantics,
+Understanding modern networking requires distinguishing
+protocol semantics, application programming interfaces,
 kernel execution and physical transmission.
 
-## Repository Navigation
+This project investigates these distinctions through
+controlled experiments and observable kernel behaviour.
+
+> Protocol continuity does not imply continuity
+> of the kernel object.
+
+## Four Complementary Perspectives
+
+| Perspective | Focus |
+| --- | --- |
+| TCP/IP protocol semantics | Communication rules |
+| Socket API | Application programming model |
+| Linux kernel execution | Functions and packet representations |
+| Physical transmission | Network frames and signals |
+
+These perspectives are complementary, not additional
+layers of the OSI model.
+
+## Experimental Topologies
+
+| Scenario | Communication | Linux kernels | Platform |
+| --- | --- | --- | --- |
+| A | Intra-Pod | 1 | KIND |
+| B | Inter-Pod, intra-node | 1 | KIND |
+| C | Inter-node | 2 | kubeadm |
+
+The laboratory uses two physical hosts:
+
+- TURKU: native Ubuntu Linux.
+- KUHMO: Ubuntu under WSL2 mirrored networking.
+
+## Three Analytical Axes
+
+### 1. Network Execution Fingerprint
+
+Identify selected kernel functions, execution contexts
+and programmable networking events.
+
+### 2. Packet Representation Lifecycle
+
+Investigate allocation, cloning, shared data areas
+and copying of kernel packet representations.
+
+### 3. Correlation Ladder
+
+Connect application activity, socket operations,
+kernel objects, eBPF execution and network captures.
+
+## Analytical Framework
+
+**WHERE - WHEN - WHAT - BEHAVIOUR**
+
+| Dimension | Research question |
+| --- | --- |
+| WHERE | At which execution location? |
+| WHEN | At which stage of communication? |
+| WHAT | On which object or representation? |
+| BEHAVIOUR | Which operation is observed? |
+
+## Experimental Material
+
+- Three experimental topologies.
+- Seven bpftrace instrumentation scripts.
+- Twenty-six pseudonymized experimental logs.
+- One derived VXLAN packet capture.
+- Twenty-nine indexed kernel and eBPF event references.
+- SHA-256 integrity verification.
+- Documented observations and scientific limitations.
+
+## Explore the Repository
 
 | Section | Contents |
 | --- | --- |
-| [Architecture](architecture/README.md) | Execution model and experimental topologies |
-| [Environment](environment/README.md) | Hosts, kernels and laboratory platforms |
-| [Configuration profiles](environment/configuration-profiles.md) | Selected Cilium datapath parameters |
-| [Experimental methodology](experiments/README.md) | Research design and interpretation rules |
-| [Reproduction guide](experiments/reproduction.md) | Instrumentation and experimental workflow |
+| [Architecture](architecture/README.md) | Execution model and topologies |
+| [Architectural findings](analysis/architectural-findings.md) | Principal conclusions |
+| [Environment](environment/README.md) | Hosts, kernels and platforms |
+| [Configuration profiles](environment/configuration-profiles.md) | Cilium datapath parameters |
+| [Methodology](experiments/README.md) | Experimental research design |
+| [Reproduction guide](experiments/reproduction.md) | Instrumentation workflow |
 | [Scripts](scripts/README.md) | Kernel instrumentation |
-| [Experimental evidence](evidence/README.md) | Pseudonymized records and integrity manifest |
-| [Evidence matrix](analysis/evidence-matrix.md) | Observation traceability |
+| [Evidence matrix](analysis/evidence-matrix.md) | Experimental traceability |
+| [Execution event index](analysis/event-index.md) | Direct links to observed events |
+| [Experimental evidence](evidence/README.md) | Published experimental records |
+| [Technical references](documentation/references.md) | Supporting documentation |
 
-## Evidence Integrity
+## Verify the Evidence
+
+From the repository root:
 
     sha256sum -c evidence/SHA256SUMS
 
-The repository publishes derived, pseudonymized
-experimental evidence.
+Published evidence is pseudonymized.
 
-Original acquisitions are retained privately.
+Original acquisitions are preserved privately.
+Publication transformations and interpretation
+boundaries are documented.
 
-## Architectural Contribution
+## Scientific Scope
 
-This project investigates networking through four
-complementary perspectives:
+The experiments investigate execution semantics,
+not comparative networking performance.
 
-- TCP/IP protocol semantics.
-- Socket API programming model.
-- Linux kernel execution and packet representation.
-- Physical network transmission.
+They do not establish universal Cilium behaviour,
+end-to-end zero-copy or exhaustive tracing coverage.
 
-It is intended to help network engineers connect
-traditional networking knowledge with programmable
-Linux and Kubernetes datapaths.
+The reproduction guide describes the experimental
+workflow but does not yet provide automated
+laboratory reconstruction.
 
-The research is organized around three analytical axes:
+## Architectural Perspective
 
-- Network Execution Fingerprint.
-- Packet Representation Lifecycle.
-- Correlation Ladder.
+IP has not disappeared.
 
-The objective is not to introduce a new networking
-protocol, but to examine how existing network semantics
-are implemented and observed.
+What has changed is where, when and how
+its semantics can be executed.
 
-See the [Architectural Findings](analysis/architectural-findings.md)
-for the principal conclusions and their limitations.
+## About
 
-## Project Status
+Independent architectural and experimental research
+by Kamel Sadani.
 
-Research and experimental acquisitions completed.
+Connecting traditional network engineering with
+Linux, Kubernetes and programmable networking.
 
-Selected pseudonymized evidence is available.
+This project is not affiliated with or endorsed
+by the referenced technology vendors.
 
-Documentation and publication preparation are in progress.
+## Status
 
-The repository does not yet provide a fully automated
-reconstruction of the laboratory environment.
+Experimental acquisitions completed.
 
-## Technical Resources
-
-- [Kernel execution event index](analysis/event-index.md)
-- [Architectural findings](analysis/architectural-findings.md)
-- [Technical references](documentation/references.md)
-
-The event index provides direct access to selected
-kernel function occurrences in the experimental logs.
+Public release preparation in progress.

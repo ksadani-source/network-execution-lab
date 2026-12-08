@@ -53,9 +53,9 @@ to experimental observations and limitations.
 
 WHERE - WHEN - WHAT - BEHAVIOUR
 
-Status: initial evidence index.
-Detailed event-level references and provenance remain
-to be completed before the public release.
+Status: evidence matrix with 29 indexed event references.
+These references identify selected occurrences, not
+complete transaction paths or persistent object identities.
 
 ## Observations and Supported Interpretations
 
