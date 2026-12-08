@@ -21,6 +21,16 @@ of the same communication.
 
 They are not additional layers of the OSI model.
 
+![Four complementary perspectives](figures/fig-01-four-perspectives.png)
+
+*Figure 1 — Four complementary perspectives of networking.*
+
+## Experimental Topologies
+
+![Experimental topologies](figures/fig-02-experimental-topologies.png)
+
+*Figure 2 — Experimental scenarios A, B and C.*
+
 ## Scenario A - Intra-Pod
 
 - Host: TURKU.
@@ -52,16 +62,39 @@ They are not additional layers of the OSI model.
 
 KUHMO operates under WSL2 mirrored networking.
 
+## Experimental Evidence
+
+### Network Execution Fingerprint
+
+![Network Execution Fingerprint](figures/fig-03-network-execution-fingerprint.png)
+
+*Figure 3 — Network Execution Fingerprint.*
+
+### Packet Representation Lifecycle
+
+![Packet Representation Lifecycle](figures/fig-04-packet-representation-lifecycle.png)
+
+*Figure 4 — Packet Representation Lifecycle.*
+
+### Correlation Ladder
+
+![Correlation Ladder](figures/fig-05-correlation-ladder.png)
+
+*Figure 5 — Correlation Ladder.*
+
 ## Analytical Framework
 
-WHERE - WHEN - WHAT - BEHAVIOUR
+WHERE - WHEN - WHAT
 
 | Dimension | Question |
 | --- | --- |
 | WHERE | At which execution location? |
 | WHEN | At which stage of communication? |
 | WHAT | On which object or representation? |
-| BEHAVIOUR | Which operation is performed? |
+| FUNCTIONAL ROLE | Which network function is performed? |
+
+The functional role gives these three execution
+dimensions architectural meaning.
 
 ## Key Distinctions
 
