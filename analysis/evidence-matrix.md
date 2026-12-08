@@ -1,0 +1,58 @@
+# Experimental Evidence Matrix
+
+## Purpose
+
+This matrix connects architectural claims
+to experimental observations and limitations.
+
+## Network Execution Fingerprint
+
+| ID | Scenario | Transaction | Evidence |
+| --- | --- | --- | --- |
+| E1-A | Intra-Pod | 39004 | [PWRU trace](../evidence/A/pwru-correlation-39004.log) |
+| E1-B | Intra-Node | 39105 | [PWRU trace](../evidence/B/pwru-correlation-39105.log) |
+| E1-C | Inter-Node | 39211 | [TURKU](../evidence/C/pwru-hp-39211.log), [KUHMO](../evidence/C/pwru-dell-39211.log) |
+| E1-C2 | Inter-Node | 39213 | [TURKU](../evidence/C/fingerprint-hp-39213.log), [KUHMO](../evidence/C/fingerprint-dell-39213.log) |
+
+## Packet Representation Lifecycle
+
+| ID | Scenario | Transaction | Evidence |
+| --- | --- | --- | --- |
+| E2-A | Intra-Pod | 39006 | [Memory trace](../evidence/A/memory-lifecycle-39006.log) |
+| E2-B | Intra-Node | 39106 | [Memory trace](../evidence/B/memory-lifecycle-39106.log) |
+| E2-C | Inter-Node | 39214 | [TURKU](../evidence/C/memory-lifecycle-hp-39214.log), [KUHMO](../evidence/C/memory-lifecycle-dell-39214.log) |
+
+## Correlation Ladder
+
+| ID | Scenario | Transaction | Evidence |
+| --- | --- | --- | --- |
+| E3-A | Intra-Pod | 39004 | [Socket trace](../evidence/A/socket-correlation-39004.log) |
+| E3-B | Intra-Node | 39107 | [Socket trace](../evidence/B/socket-correlation-39107.log), [PWRU trace](../evidence/B/pwru-correlation-39107.log) |
+| E3-C | Inter-Node | 39215 | [Application](../evidence/C/application-39215.log), [PCAP](../evidence/C/physical-correlation-39215-filtered.pcap) |
+
+### E3-C Kernel Evidence
+
+- [TURKU socket trace](../evidence/C/socket-correlation-hp-39215.log)
+- [KUHMO socket trace](../evidence/C/socket-correlation-dell-39215.log)
+- [TURKU PWRU trace](../evidence/C/pwru-correlation-hp-39215.log)
+- [KUHMO PWRU trace](../evidence/C/pwru-correlation-dell-39215.log)
+
+## Interpretation Boundaries
+
+- Protocol continuity does not imply kernel object continuity.
+- Shared HEAD values establish sharing at cloning time.
+- Shared HEAD values do not establish end-to-end zero-copy.
+- Trace event counts are not performance benchmarks.
+- Process-filtered probes do not cover every execution context.
+- Kernel addresses are not globally unique packet identifiers.
+- Separate transactions must remain analytically distinct.
+- Host interface capture is not an independent physical tap.
+- VNI values alone do not prove endpoint identity mappings.
+
+## Analytical Framework
+
+WHERE - WHEN - WHAT - BEHAVIOUR
+
+Status: initial evidence index.
+Detailed event-level references and provenance remain
+to be completed before the public release.

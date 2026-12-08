@@ -1,0 +1,20 @@
+Attaching 16 probes...
+4013520296966 nginx kprobe:tcp_recvmsg SOCK=HEX-C-KUHMO-39214-0001
+4013520356034 nginx kprobe:skb_copy_datagram_iter SKB=HEX-C-KUHMO-39214-0002 BYTES=75
+4013520363918 nginx kretprobe:tcp_recvmsg RETURN=75
+4013521185135 nginx kprobe:tcp_sendmsg SOCK=HEX-C-KUHMO-39214-0001
+4013521234092 nginx ALLOC kprobe:tcp_stream_alloc_skb
+4013521236948 nginx ALLOC kprobe:__alloc_skb
+4013521239992 nginx kretprobe:__alloc_skb NEW_SKB=HEX-C-KUHMO-39214-0003
+4013521242301 nginx kretprobe:tcp_stream_alloc_skb NEW_SKB=HEX-C-KUHMO-39214-0003
+4013521253333 nginx CLONE_SRC=HEX-C-KUHMO-39214-0003 HEAD=HEX-C-KUHMO-39214-0004
+4013521255357 nginx CLONE_DST=HEX-C-KUHMO-39214-0005 HEAD=HEX-C-KUHMO-39214-0004
+4013521350277 nginx kretprobe:tcp_sendmsg RETURN=239
+4013521372413 nginx kprobe:tcp_sendmsg SOCK=HEX-C-KUHMO-39214-0001
+4013521373355 nginx ALLOC kprobe:tcp_stream_alloc_skb
+4013521374274 nginx ALLOC kprobe:__alloc_skb
+4013521375386 nginx kretprobe:__alloc_skb NEW_SKB=HEX-C-KUHMO-39214-0006
+4013521375921 nginx kretprobe:tcp_stream_alloc_skb NEW_SKB=HEX-C-KUHMO-39214-0006
+4013521378582 nginx kretprobe:tcp_sendmsg RETURN=896
+4013523394949 nginx kprobe:tcp_recvmsg SOCK=HEX-C-KUHMO-39214-0001
+4013523429080 nginx kretprobe:tcp_recvmsg RETURN=0
