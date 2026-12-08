@@ -97,3 +97,12 @@ Documentation and publication preparation are in progress.
 
 The repository does not yet provide a fully automated
 reconstruction of the laboratory environment.
+
+## Technical Resources
+
+- [Kernel execution event index](analysis/event-index.md)
+- [Architectural findings](analysis/architectural-findings.md)
+- [Technical references](documentation/references.md)
+
+The event index provides direct access to selected
+kernel function occurrences in the experimental logs.

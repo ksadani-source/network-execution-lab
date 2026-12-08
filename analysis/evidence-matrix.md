@@ -152,3 +152,9 @@ The experiments do not establish:
 
 The observations establish execution behaviour
 within the investigated configurations.
+
+## Direct Event References
+
+See the [Kernel Execution Event Index](event-index.md)
+for direct links to selected events in the published
+experimental records.
