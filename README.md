@@ -59,3 +59,41 @@ The repository publishes derived, pseudonymized
 experimental evidence.
 
 Original acquisitions are retained privately.
+
+## Architectural Contribution
+
+This project investigates networking through four
+complementary perspectives:
+
+- TCP/IP protocol semantics.
+- Socket API programming model.
+- Linux kernel execution and packet representation.
+- Physical network transmission.
+
+It is intended to help network engineers connect
+traditional networking knowledge with programmable
+Linux and Kubernetes datapaths.
+
+The research is organized around three analytical axes:
+
+- Network Execution Fingerprint.
+- Packet Representation Lifecycle.
+- Correlation Ladder.
+
+The objective is not to introduce a new networking
+protocol, but to examine how existing network semantics
+are implemented and observed.
+
+See the [Architectural Findings](analysis/architectural-findings.md)
+for the principal conclusions and their limitations.
+
+## Project Status
+
+Research and experimental acquisitions completed.
+
+Selected pseudonymized evidence is available.
+
+Documentation and publication preparation are in progress.
+
+The repository does not yet provide a fully automated
+reconstruction of the laboratory environment.

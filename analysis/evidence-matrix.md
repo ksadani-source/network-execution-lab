@@ -56,3 +56,99 @@ WHERE - WHEN - WHAT - BEHAVIOUR
 Status: initial evidence index.
 Detailed event-level references and provenance remain
 to be completed before the public release.
+
+## Observations and Supported Interpretations
+
+| Evidence | Observed behaviour | Supported interpretation |
+| --- | --- | --- |
+| E1-A | Loopback execution | Communication within a single network namespace |
+| E1-B | SKB processing across veth interfaces and Cilium hooks | Software packet transfer within a shared kernel |
+| E1-C | Encapsulation, transmission path and remote kernel processing | Protocol communication across distinct kernels |
+| E2-A | Allocation, cloning and shared HEAD | Multiple kernel representations of packet data |
+| E2-B | Cloning and application-facing data copying | Representation changes within the intra-node datapath |
+| E2-C | Independent kernel object observations | Local object lifecycles on distinct kernels |
+| E3-A | Socket and packet tracing | Correlation between programming and execution models |
+| E3-B | Socket, SKB and Cilium observations | Correlation across selected execution stages |
+| E3-C | Socket traces, PWRU and VXLAN capture | Cross-kernel protocol correlation |
+
+## Representative Execution Events
+
+### Scenario A
+
+- loopback_xmit
+- eth_type_trans
+- __netif_rx
+- tcp_v4_do_rcv
+
+### Scenario B
+
+- ip_local_out
+- __dev_queue_xmit
+- cil_from_container
+- __bpf_redirect
+- ip_rcv
+- tcp_v4_do_rcv
+
+### Scenario C
+
+- cil_from_container
+- cil_to_overlay
+- iptunnel_xmit
+- cil_to_netdev
+- dev_hard_start_xmit
+- cil_from_overlay
+- veth_xmit
+- tcp_v4_do_rcv
+
+These are selected observed events, not exhaustive
+or universally applicable call sequences.
+
+## Scenario C - Protocol Correlation
+
+Transaction: TCP 39215 to port 80.
+
+The original capture contains 113 frames.
+The selected transaction contains 12 frames.
+
+| Original frame | Public frame | TCP event | Payload bytes |
+| --- | --- | --- | --- |
+| 35 | 1 | SYN | 0 |
+| 36 | 2 | SYN-ACK | 0 |
+| 37 | 3 | ACK | 0 |
+| 38 | 4 | PSH-ACK | 75 |
+| 40 | 6 | PSH-ACK | 239 |
+| 42 | 8 | PSH-ACK | 896 |
+| 44 | 10 | FIN-ACK | 0 |
+| 45 | 11 | FIN-ACK | 0 |
+| 46 | 12 | ACK | 0 |
+
+Application protocol: HTTP/1.1.
+
+Request: GET /.
+
+Response: HTTP 200 OK.
+
+Request payload: 75 bytes.
+
+Response payload: 1135 bytes.
+
+Forward VXLAN VNI: 16546.
+Reverse VXLAN VNI: 21161.
+
+The public capture retains protocol fields and application
+payload while replacing Ethernet MAC addresses.
+
+## Scientific Limitations
+
+The experiments do not establish:
+
+- Universal datapath behaviour across Cilium deployments.
+- End-to-end zero-copy.
+- Exhaustive kernel execution coverage.
+- Performance superiority over alternative datapaths.
+- Policy enforcement effectiveness.
+- Cross-host latency measurements.
+- The complete absence of unrelated physical traffic.
+
+The observations establish execution behaviour
+within the investigated configurations.
