@@ -37,3 +37,25 @@ and network capture.
 
 The objective is to distinguish protocol semantics,
 kernel execution and physical transmission.
+
+## Repository Navigation
+
+| Section | Contents |
+| --- | --- |
+| [Architecture](architecture/README.md) | Execution model and experimental topologies |
+| [Environment](environment/README.md) | Hosts, kernels and laboratory platforms |
+| [Configuration profiles](environment/configuration-profiles.md) | Selected Cilium datapath parameters |
+| [Experimental methodology](experiments/README.md) | Research design and interpretation rules |
+| [Reproduction guide](experiments/reproduction.md) | Instrumentation and experimental workflow |
+| [Scripts](scripts/README.md) | Kernel instrumentation |
+| [Experimental evidence](evidence/README.md) | Pseudonymized records and integrity manifest |
+| [Evidence matrix](analysis/evidence-matrix.md) | Observation traceability |
+
+## Evidence Integrity
+
+    sha256sum -c evidence/SHA256SUMS
+
+The repository publishes derived, pseudonymized
+experimental evidence.
+
+Original acquisitions are retained privately.
