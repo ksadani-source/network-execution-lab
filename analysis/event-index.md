@@ -41,3 +41,16 @@ aliases, protocol tuples and execution contexts
 in the corresponding experimental records.
 
 See the [Evidence Matrix](evidence-matrix.md).
+
+## Cilium eBPF Execution Events
+
+| Scenario | Host | Run | Event | Evidence |
+| --- | --- | --- | --- | --- |
+| B | TURKU | 39105 | `cil_from_container` | [Line 42](../evidence/B/pwru-correlation-39105.log#L42) |
+| C | TURKU | 39211 | `cil_from_container` | [Line 42](../evidence/C/pwru-hp-39211.log#L42) |
+| C | TURKU | 39211 | `cil_to_overlay` | [Line 49](../evidence/C/pwru-hp-39211.log#L49) |
+| C | TURKU | 39211 | `cil_to_netdev` | [Line 76](../evidence/C/pwru-hp-39211.log#L76) |
+| C | KUHMO | 39211 | `cil_from_overlay` | [Line 19](../evidence/C/pwru-dell-39211.log#L19) |
+| C | TURKU | 39215 | `cil_from_container` | [Line 42](../evidence/C/pwru-correlation-hp-39215.log#L42) |
+| C | TURKU | 39215 | `cil_to_overlay` | [Line 49](../evidence/C/pwru-correlation-hp-39215.log#L49) |
+| C | KUHMO | 39215 | `cil_from_overlay` | [Line 14](../evidence/C/pwru-correlation-dell-39215.log#L14) |
