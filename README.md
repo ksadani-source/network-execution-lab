@@ -65,14 +65,14 @@ kernel objects, eBPF execution and network captures.
 
 ## Analytical Framework
 
-**WHERE - WHEN - WHAT - BEHAVIOUR**
+**WHERE - WHEN - WHAT - FUNCTIONAL ROLE**
 
-| Dimension | Research question |
+| Dimension | Architectural question |
 | --- | --- |
-| WHERE | At which execution location? |
-| WHEN | At which stage of communication? |
-| WHAT | On which object or representation? |
-| BEHAVIOUR | Which operation is observed? |
+| WHERE | Where does the network function execute? |
+| WHEN | At which stage of communication does it intervene? |
+| WHAT | What object or representation does it operate on? |
+| FUNCTIONAL ROLE | What function does it perform? |
 
 ## Experimental Material
 
