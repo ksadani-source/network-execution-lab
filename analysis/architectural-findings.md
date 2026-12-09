@@ -56,9 +56,9 @@ points within the network datapath.
 Understanding their operation requires examining:
 
 - WHERE the function executes.
-- WHEN it executes.
+- WHEN it intervenes.
 - WHAT representation it processes.
-- Which BEHAVIOUR is observed.
+- **FUNCTIONAL ROLE** — what function it performs.
 
 ## Architectural Implication
 
