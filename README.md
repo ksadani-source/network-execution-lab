@@ -182,3 +182,20 @@ Public release preparation in progress.
 
 - [Experimental Runbook](experiments/runbook.md)
 - [Scientific limitations](analysis/limitations.md)
+
+## Copyright and Intellectual Property
+
+Copyright © 2026 Kamel Sadani. All rights reserved
+in original materials to the extent of the author's rights.
+
+This repository supports public technical consultation
+and professional architectural discussion.
+
+Individual components may be released under separate
+licenses in the future.
+
+Professional collaboration and partnership inquiries
+are welcome.
+
+See [Copyright and Intellectual Property](COPYRIGHT.md)
+for the complete policy.
