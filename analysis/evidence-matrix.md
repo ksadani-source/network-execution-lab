@@ -158,3 +158,10 @@ within the investigated configurations.
 See the [Kernel Execution Event Index](event-index.md)
 for direct links to selected events in the published
 experimental records.
+
+
+## Architectural Claims
+
+See [Architectural Claims and Supporting Evidence](claim-to-evidence.md)
+for the relationship between observations,
+architectural interpretations and their boundaries.

@@ -151,3 +151,7 @@ From the repository root:
 
 See the evidence matrix for the relationship between
 observations and architectural interpretations.
+
+## Operational Runbook
+
+See the [Experimental Runbook](runbook.md) for transaction-specific instructions, expected observations and cleanup.

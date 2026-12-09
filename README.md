@@ -124,6 +124,36 @@ The reproduction guide describes the experimental
 workflow but does not yet provide automated
 laboratory reconstruction.
 
+## Architectural Contribution
+
+Network Execution Lab is an independent architectural
+investigation intended for network engineers,
+infrastructure architects and technology professionals.
+
+Its purpose is to bridge traditional networking
+knowledge with the execution realities of modern
+programmable infrastructure.
+
+PWRU, bpftrace and packet captures provide complementary
+technical observations. The contribution of this project
+lies in connecting those observations through a common
+architectural reading framework:
+
+**WHERE - WHEN - WHAT - FUNCTIONAL ROLE**
+
+The objective is to understand where network functions
+execute, when they intervene, what representations
+they process and which functional roles they perform.
+
+This repository accompanies a series of architectural
+publications. It provides supporting evidence, technical
+context and selected experimental procedures.
+
+It is not a Kubernetes distribution, an automated
+deployment framework or a comparative performance benchmark.
+
+See [Architectural Claims and Supporting Evidence](analysis/claim-to-evidence.md).
+
 ## Architectural Perspective
 
 IP has not disappeared.
@@ -133,7 +163,7 @@ its semantics can be executed.
 
 ## About
 
-Independent architectural and experimental research
+Independent architectural and experimental investigation
 by Kamel Sadani.
 
 Connecting traditional network engineering with
@@ -147,3 +177,8 @@ by the referenced technology vendors.
 Experimental acquisitions completed.
 
 Public release preparation in progress.
+
+## Reproduction and Limitations
+
+- [Experimental Runbook](experiments/runbook.md)
+- [Scientific limitations](analysis/limitations.md)
