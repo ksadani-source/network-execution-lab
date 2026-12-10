@@ -51,7 +51,7 @@ to experimental observations and limitations.
 
 ## Analytical Framework
 
-WHERE - WHEN - WHAT - BEHAVIOUR
+WHERE - WHEN - WHAT - FUNCTIONAL ROLE
 
 Status: evidence matrix with 29 indexed event references.
 These references identify selected occurrences, not

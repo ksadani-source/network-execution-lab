@@ -33,4 +33,4 @@ and architectural interpretation.
 
 ## Analytical Framework
 
-WHERE - WHEN - WHAT - BEHAVIOUR
+WHERE - WHEN - WHAT - FUNCTIONAL ROLE

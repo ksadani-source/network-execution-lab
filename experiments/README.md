@@ -39,7 +39,7 @@ where applicable, network interface observations.
 
 ## Analytical Framework
 
-WHERE - WHEN - WHAT - BEHAVIOUR
+WHERE - WHEN - WHAT - FUNCTIONAL ROLE
 
 - WHERE: execution location.
 - WHEN: execution point in the observed path.
