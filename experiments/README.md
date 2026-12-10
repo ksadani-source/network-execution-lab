@@ -44,7 +44,7 @@ WHERE - WHEN - WHAT - FUNCTIONAL ROLE
 - WHERE: execution location.
 - WHEN: execution point in the observed path.
 - WHAT: object or representation being processed.
-- BEHAVIOUR: observed operation or transformation.
+- FUNCTIONAL ROLE: architectural role of the observed operation.
 
 ## Experimental Evidence
 
